@@ -329,7 +329,8 @@ PROCESSING:
   --whiteborders        Disable autodetection and force white borders
   --smartcovercrop      Attempt to crop main cover from wide image
   --coverfill           Center-crop only the cover to fill target device screen
-  --forcecolor          Don't convert images to grayscale
+  --forcecolor          Don't convert images to grayscale (default for color device profiles)
+  --forcegrayscale      Convert images to grayscale even on color device profiles
   --forcepng            Create PNG files instead JPEG for black and white images
   --webp                Replace JPG with lossy WEBP and PNG with lossless WEBP
   --force-png-rgb       Force color images to be saved as PNG

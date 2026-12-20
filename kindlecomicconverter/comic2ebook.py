@@ -70,6 +70,7 @@ from . import __version__
 ImageFile.LOAD_TRUNCATED_IMAGES = True
 OS_SORT_KEY = os_sort_keygen()
 KF7_KINDLES = ('K1', 'K2', 'K34', 'KDX')
+COLOR_PROFILES = ('KCS', 'KSCS', 'KoCC', 'KoLC', 'RmkPP', 'RmkPPMove')
 
 # https://www.mobileread.com/forums/showpost.php?p=4213802&postcount=4
 KOBO_TOUCH_DRIVER_REGEX = re.compile(r'[\/\\\?%\*:;\|\"\'><\$!]')
@@ -77,7 +78,10 @@ KOBO_TOUCH_DRIVER_REGEX = re.compile(r'[\/\\\?%\*:;\|\"\'><\$!]')
 def main(argv=None):
     global options
     parser = makeParser()
+    parser.set_defaults(forcecolor=None)
     args = parser.parse_args(argv)
+    if args.forcecolor is None:
+        args.forcecolor = args.profile in COLOR_PROFILES
     options = copy(args)
     if not argv or options.input == []:
         parser.print_help()
@@ -1584,8 +1588,11 @@ def makeParser():
                                     help="Disable autodetection and force black borders")
     processing_options.add_argument("--whiteborders", action="store_true", dest="white_borders", default=False,
                                     help="Disable autodetection and force white borders")
-    processing_options.add_argument("--forcecolor", action="store_true", dest="forcecolor", default=False,
-                                    help="Don't convert images to grayscale")
+    color_options = processing_options.add_mutually_exclusive_group()
+    color_options.add_argument("--forcecolor", action="store_true",
+                               help="Don't convert images to grayscale (default for color device profiles)")
+    color_options.add_argument("--forcegrayscale", action="store_false", dest="forcecolor",
+                               help="Convert images to grayscale even on color device profiles")
     output_options.add_argument("--eraserainbow", action="store_true", dest="eraserainbow", default=False,
                                 help="Erase rainbow effect on color eink screen by attenuating interfering frequencies")
     processing_options.add_argument("--forcepng", action="store_true", dest="forcepng", default=False,
